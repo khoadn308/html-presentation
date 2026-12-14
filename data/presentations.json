@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "id": "giau-cua-long-chuong",
+    "title": "Giấu của – Lộng Chương",
+    "description": "Bài thuyết trình về tác phẩm Giấu của – Lộng Chương.",
+    "category": "Văn học",
+    "date": "2026-12-14",
+    "cover": "presentations/giau-cua-long-chuong/cover.jpg",
+    "file": "presentations/giau-cua-long-chuong/index.html"
+  }
+]
