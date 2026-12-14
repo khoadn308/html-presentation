@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Đang mở bài thuyết trình – HTML PRESENTATION</title>
+  <meta name="description" content="Xem bài thuyết trình được xây dựng bằng HTML trên HTML PRESENTATION.">
+  <meta name="theme-color" content="#08090D">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- viewer.js cập nhật các thẻ dưới đây theo từng bài -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HTML PRESENTATION">
+  <meta property="og:title" content="HTML PRESENTATION">
+  <meta property="og:description" content="Xem bài thuyết trình được xây dựng bằng HTML.">
+  <meta property="og:url" content="">
+  <meta property="og:image" content="">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400..600&display=swap">
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+  <header class="vbar">
+    <a class="btn btn-ghost" id="back" href="index.html#presentations" aria-label="Back to Library">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      <span class="lbl">Back to Library</span>
+    </a>
+    <div class="vtitle">
+      <h1 id="vTitle">Đang tải…</h1>
+      <p id="vMeta" class="vmeta"></p>
+    </div>
+    <div class="vactions">
+      <button class="btn btn-ghost" id="fitBtn" type="button" aria-pressed="false" aria-label="Lấp đầy khung xem" hidden>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/></svg>
+        <span class="lbl" id="fitLbl">Tỷ lệ 16:9</span>
+      </button>
+      <button class="btn btn-ghost" id="shareBtn" type="button" aria-label="Chia sẻ bài thuyết trình" hidden>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14"/></svg>
+        <span class="lbl">Share</span>
+      </button>
+      <button class="btn btn-primary" id="fsBtn" type="button" aria-label="Xem toàn màn hình" hidden>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+        <span class="lbl">Fullscreen</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="vmain" id="vmain">
+    <div class="stage" id="stage" hidden>
+      <!-- Không dùng sandbox để JavaScript, âm thanh và video của bài hoạt động đầy đủ -->
+      <iframe id="frame" title="Bài thuyết trình" allow="autoplay; fullscreen; clipboard-write; encrypted-media; picture-in-picture; accelerometer; gyroscope" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="vstate" id="vLoading" role="status"><span class="spinner" aria-hidden="true"></span><p>Đang tải bài thuyết trình…</p></div>
+      <div class="vstate" id="vError" role="alert" hidden>
+        <h2>Không mở được bài thuyết trình</h2>
+        <p id="vErrorMsg">File HTML của bài không tải được.</p>
+        <div class="row"><button class="btn btn-primary" id="vRetry" type="button">Thử lại</button><a class="btn btn-ghost" href="index.html#presentations">Back to Library</a></div>
+      </div>
+      <button class="btn btn-primary exit-fs" id="exitFs" type="button" hidden>Thoát toàn màn hình</button>
+    </div>
+
+    <div class="vstate nf" id="notFound" hidden>
+      <h2>Không tìm thấy bài thuyết trình</h2>
+      <p>Đường dẫn có thể bị sai hoặc bài đã được gỡ khỏi thư viện.</p>
+      <a class="btn btn-primary" href="index.html#presentations">Back to Library</a>
+    </div>
+    <p class="rotate-hint" id="rotateHint">Xoay ngang điện thoại để xem slide rõ hơn.</p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="viewer.js"></script>
+</body>
+</html>
